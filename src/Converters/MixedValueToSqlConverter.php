@@ -4,8 +4,6 @@
 
 namespace Lapaliv\BulkUpsert\Converters;
 
-use Illuminate\Database\Query\Expression;
-use Illuminate\Database\Query\Grammars\Grammar;
 use Lapaliv\BulkUpsert\Builders\Clauses\BuilderRawExpression;
 
 /**
@@ -32,11 +30,10 @@ readonly class MixedValueToSqlConverter
     /**
      * Convert the given value into its SQL representation.
      *
-     * Expressions and raw expressions give their own SQL. Numbers, booleans and `null`
+     * Raw expressions give their own SQL. Integers, finite floats, booleans and `null`
      * are inlined. Any other value is added to `$bindings` and replaced by a `?`
      * placeholder.
      *
-     * @param \Illuminate\Database\Query\Grammars\Grammar $grammar
      * @param mixed $value
      * @param mixed[] $bindings
      *
@@ -44,17 +41,13 @@ readonly class MixedValueToSqlConverter
      *
      * @throws \Lapaliv\BulkUpsert\Exceptions\BulkValueTypeIsNotSupported
      */
-    public function handle(Grammar $grammar, mixed $value, array &$bindings): string
+    public function handle(mixed $value, array &$bindings): string
     {
-        if ($value instanceof Expression) {
-            $value = $value->getValue($grammar);
-        }
-
         if ($value instanceof BuilderRawExpression) {
             return $value->get();
         }
 
-        if (is_int($value) || is_float($value)) {
+        if (is_int($value) || (is_float($value) && is_finite($value))) {
             return (string)$value;
         }
 

@@ -40,6 +40,8 @@ Fixes
 * Touches: only written rows touch; `morphTo` parents of several classes.
 * The table prefix of the connection is kept on Laravel 11.
 * SQLite before 3.32: a conditional update is a `CASE` expression instead of `iif()`.
+* `INF`, `-INF` and `NAN` are bound as `Model::save()` binds them; they were written into the
+  statement as `INF`/`NAN`, which the database read as a column name.
 
 
 ## [2.x]

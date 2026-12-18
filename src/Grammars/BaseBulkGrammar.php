@@ -277,7 +277,7 @@ abstract class BaseBulkGrammar implements BulkGrammar
      */
     protected function toSql(mixed $value): string
     {
-        return $this->mixedValueToSqlConverter->handle($this->laravelGrammar, $value, $this->bindings);
+        return $this->mixedValueToSqlConverter->handle($value, $this->bindings);
     }
 
     /**
