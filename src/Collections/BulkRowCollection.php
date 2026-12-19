@@ -14,5 +14,22 @@ use Illuminate\Support\Collection;
  */
 class BulkRowCollection extends Collection
 {
-    //
+    /**
+     * Push one or more rows onto the end of the collection.
+     *
+     * The annotation of the parent gives the key and the value to the templates of this
+     * class, which are the model and the original row.
+     *
+     * @param \Lapaliv\BulkUpsert\Entities\BulkRow<TModel, TOriginal> ...$values
+     *
+     * @return $this
+     *
+     * @phpstan-this-out static<TModel, TOriginal>
+     *
+     * @psalm-api
+     */
+    public function push(...$values)
+    {
+        return parent::push(...$values);
+    }
 }
